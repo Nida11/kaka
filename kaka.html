@@ -1,0 +1,449 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --or:#FF5C1A;--ord:#D94000;--cream:#FFF8F0;--dark:#1A1207;--dark2:#2D1F0F;
+  --muted:#8A7060;--border:rgba(255,92,26,0.15);--green:#1D9E75;
+}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--dark);overflow-x:hidden}
+nav{background:var(--dark);padding:.9rem 1.5rem;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:200;border-bottom:1px solid rgba(255,92,26,0.2)}
+.logo{font-family:'Syne',sans-serif;font-size:1.4rem;font-weight:800;color:#fff;display:flex;align-items:center;gap:8px}
+.logo-icon{width:32px;height:32px;background:var(--or);border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:16px}
+.nav-tag{background:rgba(255,92,26,0.18);color:#FF9055;font-size:12px;padding:4px 12px;border-radius:20px;border:1px solid rgba(255,92,26,0.35)}
+.dot{width:6px;height:6px;background:#FF9055;border-radius:50%;display:inline-block;margin-right:5px;animation:pulse 1.5s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.6)}}
+.hero{background:var(--dark);padding:2.5rem 1.5rem 2rem;position:relative;overflow:hidden}
+.hero-glow{position:absolute;width:400px;height:400px;background:radial-gradient(circle,rgba(255,92,26,.22) 0%,transparent 70%);top:-120px;right:-80px;border-radius:50%;pointer-events:none}
+.hero-glow2{position:absolute;width:250px;height:250px;background:radial-gradient(circle,rgba(255,150,80,.12) 0%,transparent 70%);bottom:-60px;left:-30px;border-radius:50%;pointer-events:none}
+.badge{display:inline-flex;align-items:center;background:rgba(255,92,26,.18);border:1px solid rgba(255,92,26,.38);color:#FF9055;font-size:12px;font-weight:500;padding:5px 12px;border-radius:20px;margin-bottom:1rem;letter-spacing:.03em}
+.hero h1{font-family:'Syne',sans-serif;font-size:clamp(2rem,6vw,3.2rem);font-weight:800;color:#fff;line-height:1.1;margin-bottom:.7rem}
+.hero h1 span{color:var(--or)}
+.hero p{color:rgba(255,255,255,.5);font-size:14px;line-height:1.6;max-width:400px}
+.stats{display:flex;gap:1.8rem;margin-top:1.8rem;flex-wrap:wrap}
+.stat .num{font-family:'Syne',sans-serif;font-size:1.4rem;font-weight:700;color:#fff}
+.stat .lbl{font-size:11px;color:rgba(255,255,255,.38);text-transform:uppercase;letter-spacing:.08em}
+.how-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:1.5rem 1.5rem 0}
+.how-c{background:#fff;border:1px solid var(--border);border-radius:14px;padding:1rem;text-align:center}
+.how-ic{font-size:22px;margin-bottom:6px}
+.how-t{font-family:'Syne',sans-serif;font-size:13px;font-weight:600;color:var(--dark);margin-bottom:3px}
+.how-d{font-size:11px;color:var(--muted);line-height:1.4}
+.wrap{max-width:740px;margin:0 auto;padding:1.5rem 1.5rem 4rem}
+.card{background:#fff;border-radius:18px;border:1px solid var(--border);padding:1.5rem;margin-bottom:1.25rem;position:relative;overflow:visible}
+.card::before{content:'';position:absolute;top:0;left:0;width:4px;height:100%;background:var(--or);border-radius:4px 0 0 4px}
+.step-hdr{display:flex;align-items:center;gap:10px;margin-bottom:1.1rem}
+.step-n{width:26px;height:26px;background:var(--or);color:#fff;font-family:'Syne',sans-serif;font-weight:700;font-size:12px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.step-lbl{font-family:'Syne',sans-serif;font-size:.95rem;font-weight:600;color:var(--dark)}
+.fg{margin-bottom:.9rem}
+label.lbl{display:block;font-size:12px;font-weight:500;color:var(--muted);margin-bottom:5px;text-transform:uppercase;letter-spacing:.05em}
+input[type=text],input[type=tel],textarea,select{width:100%;padding:11px 14px;border:1.5px solid #E8DDD5;border-radius:11px;font-family:'DM Sans',sans-serif;font-size:15px;color:var(--dark);background:#FFFBF8;outline:none;transition:border-color .2s,box-shadow .2s;appearance:none}
+input:focus,textarea:focus,select:focus{border-color:var(--or);box-shadow:0 0 0 3px rgba(255,92,26,.1);background:#fff}
+.type-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:.9rem}
+.tp{border:1.5px solid #E8DDD5;border-radius:11px;padding:11px 6px;text-align:center;cursor:pointer;transition:all .2s;background:#FFFBF8;user-select:none}
+.tp .ic{font-size:18px;margin-bottom:3px}
+.tp .nm{font-size:12px;font-weight:500;color:var(--dark)}
+.tp .dc{font-size:10px;color:var(--muted);margin-top:2px}
+.tp.active{border-color:var(--or);background:rgba(255,92,26,.06);box-shadow:0 0 0 3px rgba(255,92,26,.1)}
+.tp.active .nm{color:var(--ord)}
+.qty-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.qty-wrap{display:flex;align-items:center;background:#FFFBF8;border:1.5px solid #E8DDD5;border-radius:11px;overflow:hidden}
+.qb{width:40px;height:40px;border:none;background:transparent;font-size:18px;color:var(--or);cursor:pointer;font-weight:600;display:flex;align-items:center;justify-content:center;transition:background .15s}
+.qb:hover{background:rgba(255,92,26,.1)}
+.qn{width:44px;text-align:center;font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:700;color:var(--dark);border-left:1px solid #E8DDD5;border-right:1px solid #E8DDD5;height:40px;display:flex;align-items:center;justify-content:center}
+.qty-note{font-size:12px;color:var(--muted)}
+.loc-wrap{position:relative}
+.loc-inp{padding-right:80px !important}
+.loc-tag{position:absolute;right:6px;top:50%;transform:translateY(-50%);background:var(--or);color:#fff;border:none;border-radius:7px;padding:6px 10px;font-size:11px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;transition:background .2s;white-space:nowrap}
+.loc-tag:hover{background:var(--ord)}
+.suggestions{position:absolute;top:calc(100% + 4px);left:0;right:0;background:#fff;border:1.5px solid #E8DDD5;border-radius:11px;z-index:999;max-height:220px;overflow-y:auto;box-shadow:0 4px 20px rgba(0,0,0,.1)}
+.sugg-item{padding:10px 14px;cursor:pointer;font-size:13px;color:var(--dark);border-bottom:1px solid #F0EAE3;transition:background .15s;line-height:1.4}
+.sugg-item:last-child{border-bottom:none}
+.sugg-item:hover{background:#FFF0E8}
+.sugg-item .si-name{font-weight:500}
+.sugg-item .si-addr{font-size:11px;color:var(--muted);margin-top:2px}
+.sugg-loading{padding:12px 14px;font-size:13px;color:var(--muted);text-align:center}
+.map-toggle{background:rgba(255,92,26,.07);border:1.5px dashed rgba(255,92,26,.3);border-radius:11px;padding:12px 14px;margin-top:8px;cursor:pointer;display:flex;align-items:center;gap:10px;transition:background .2s}
+.map-toggle:hover{background:rgba(255,92,26,.12)}
+.map-toggle .mt-ic{font-size:18px}
+.map-toggle .mt-txt{flex:1}
+.map-toggle .mt-title{font-size:13px;font-weight:500;color:var(--dark)}
+.map-toggle .mt-sub{font-size:11px;color:var(--muted);margin-top:1px}
+.map-toggle .mt-btn{background:var(--or);color:#fff;padding:5px 10px;border-radius:7px;font-size:11px;font-weight:500;white-space:nowrap}
+.map-container{margin-top:8px;border-radius:11px;overflow:hidden;border:1.5px solid #E8DDD5;display:none}
+.map-container.show{display:block}
+#map-pickup,#map-tujuan{height:200px;width:100%}
+.map-hint{background:#FFF8F0;padding:8px 12px;font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px;border-top:1px solid #F0EAE3}
+.map-hint .mh-ic{font-size:14px}
+.jarak-wrap{display:flex;align-items:center;gap:10px;background:#FFFBF8;border:1.5px solid #E8DDD5;border-radius:11px;padding:4px 4px 4px 14px}
+.jarak-wrap span{font-size:14px;color:var(--dark);flex:1}
+.jarak-wrap input[type=number]{width:72px;border:none;background:transparent;padding:9px 6px;font-size:17px;font-weight:600;font-family:'Syne',sans-serif;color:var(--ord);text-align:center;outline:none}
+.jarak-unit{background:var(--or);color:#fff;padding:7px 12px;border-radius:7px;font-size:12px;font-weight:600}
+.info-bar{background:rgba(255,92,26,.08);border:1px solid rgba(255,92,26,.2);border-radius:11px;padding:11px 14px;font-size:13px;color:var(--ord);margin-bottom:1.25rem;display:flex;align-items:flex-start;gap:8px;line-height:1.5}
+.price-card{background:var(--dark);border-radius:18px;padding:1.4rem;margin-bottom:1.25rem;position:relative;overflow:hidden}
+.price-card::after{content:'';position:absolute;width:180px;height:180px;background:radial-gradient(circle,rgba(255,92,26,.28) 0%,transparent 70%);top:-50px;right:-30px;border-radius:50%;pointer-events:none}
+.p-lbl{font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.1em;color:rgba(255,255,255,.38);margin-bottom:.6rem}
+.p-total{font-family:'Syne',sans-serif;font-size:2.6rem;font-weight:800;color:#fff;line-height:1;margin-bottom:.5rem}
+.p-total small{font-size:1.1rem;font-weight:400;color:rgba(255,255,255,.45);margin-right:3px}
+.p-break{margin-top:.9rem;border-top:1px solid rgba(255,255,255,.1);padding-top:.7rem;display:flex;flex-direction:column;gap:5px}
+.p-row{display:flex;justify-content:space-between;font-size:13px;color:rgba(255,255,255,.5)}
+.p-row .v{color:rgba(255,255,255,.88);font-weight:500}
+.p-row.hl .v{color:var(--or);font-weight:600}
+.cta{width:100%;background:var(--or);color:#fff;border:none;border-radius:13px;padding:15px 20px;font-family:'Syne',sans-serif;font-size:.95rem;font-weight:700;cursor:pointer;transition:all .2s;display:flex;align-items:center;justify-content:center;gap:8px}
+.cta:hover{background:var(--ord);transform:translateY(-1px);box-shadow:0 8px 20px rgba(255,92,26,.32)}
+.cta:active{transform:translateY(0);box-shadow:none}
+.wa-btn{width:100%;background:#25D366;color:#fff;border:none;border-radius:13px;padding:15px 20px;font-family:'Syne',sans-serif;font-size:.95rem;font-weight:700;cursor:pointer;transition:all .2s;display:none;align-items:center;justify-content:center;gap:8px;margin-top:8px;text-decoration:none}
+.wa-btn:hover{background:#1dac52;transform:translateY(-1px)}
+.wa-btn.show{display:flex}
+.success-msg{background:var(--dark);border-radius:18px;padding:1.5rem;text-align:center;color:#fff;margin-bottom:1.25rem;display:none}
+.success-msg.show{display:block}
+.s-check{width:54px;height:54px;background:var(--green);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;margin:0 auto .9rem}
+.success-msg h3{font-family:'Syne',sans-serif;font-size:1.3rem;font-weight:700;margin-bottom:.4rem}
+.success-msg p{color:rgba(255,255,255,.5);font-size:13px}
+footer{background:var(--dark2);color:rgba(255,255,255,.35);text-align:center;padding:1.25rem;font-size:12px}
+footer span{color:var(--or)}
+@media(max-width:480px){.type-grid{grid-template-columns:1fr 1fr}.how-row{grid-template-columns:1fr}.hero{padding:2rem 1.25rem 1.75rem}.wrap{padding:1.25rem 1rem 3rem}}
+</style>
+
+<nav>
+  <div class="logo"><div class="logo-icon">🛵</div>Kaka</div>
+  <span class="nav-tag"><span class="dot"></span>Siap Antar</span>
+</nav>
+
+<div class="hero">
+  <div class="hero-glow"></div><div class="hero-glow2"></div>
+  <div class="badge"><span class="dot"></span>Layanan Aktif Sekarang</div>
+  <h1>Pesan Antar<br><span>Cepat & Terpercaya</span></h1>
+  <p>Makanan, paket, atau kebutuhan harian — Kaka antar ke pintumu. Harga transparan, tidak ada biaya tersembunyi.</p>
+  <div class="stats">
+    <div class="stat"><div class="num">Rp7K</div><div class="lbl">Per KM</div></div>
+    <div class="stat"><div class="num">Fast</div><div class="lbl">Pengiriman</div></div>
+    <div class="stat"><div class="num">GPS</div><div class="lbl">Real-Time</div></div>
+  </div>
+</div>
+
+<div class="how-row">
+  <div class="how-c"><div class="how-ic">📝</div><div class="how-t">Isi Form</div><div class="how-d">Nama, HP & jenis pesanan</div></div>
+  <div class="how-c"><div class="how-ic">📍</div><div class="how-t">Pilih Lokasi</div><div class="how-d">Cari atau tandai di peta</div></div>
+  <div class="how-c"><div class="how-ic">💬</div><div class="how-t">Konfirmasi WA</div><div class="how-d">Chat & konfirmasi langsung</div></div>
+</div>
+
+<div class="wrap">
+
+<div class="card">
+  <div class="step-hdr"><div class="step-n">1</div><div class="step-lbl">Data Diri</div></div>
+  <div class="fg">
+    <label class="lbl">Nama Lengkap</label>
+    <input type="text" id="nama" placeholder="Contoh: Budi Santoso">
+  </div>
+  <div class="fg">
+    <label class="lbl">Nomor HP / WhatsApp</label>
+    <input type="tel" id="nohp" placeholder="08xx xxxx xxxx">
+  </div>
+</div>
+
+<div class="card">
+  <div class="step-hdr"><div class="step-n">2</div><div class="step-lbl">Jenis Pesanan</div></div>
+  <div class="type-grid">
+    <div class="tp active" data-type="makanan" onclick="selectType(this)"><div class="ic">🍔</div><div class="nm">Makanan</div><div class="dc">Restoran / warung</div></div>
+    <div class="tp" data-type="paket" onclick="selectType(this)"><div class="ic">📦</div><div class="nm">Paket</div><div class="dc">Kiriman barang</div></div>
+    <div class="tp" data-type="belanja" onclick="selectType(this)"><div class="ic">🛒</div><div class="nm">Belanja</div><div class="dc">Titip beli</div></div>
+  </div>
+  <div class="fg">
+    <label class="lbl">Jumlah Produk / Item</label>
+    <div class="qty-row">
+      <div class="qty-wrap">
+        <button class="qb" onclick="changeQty(-1)">−</button>
+        <div class="qn" id="qty-disp">1</div>
+        <button class="qb" onclick="changeQty(1)">+</button>
+      </div>
+      <span class="qty-note" id="qty-note">Tarif dasar × 1 produk</span>
+    </div>
+  </div>
+  <div class="fg">
+    <label class="lbl">Catatan Tambahan (opsional)</label>
+    <textarea id="catatan" placeholder="Contoh: Kemas rapi, jangan terkena hujan..." rows="2" style="resize:none;border-radius:11px"></textarea>
+  </div>
+</div>
+
+<div class="card">
+  <div class="step-hdr"><div class="step-n">3</div><div class="step-lbl">Lokasi Pick-up & Tujuan</div></div>
+
+  <div class="fg">
+    <label class="lbl">Alamat Pick-up (ambil barang)</label>
+    <div class="loc-wrap">
+      <input type="text" id="pickup-inp" class="loc-inp" placeholder="Ketik nama toko, warung, atau alamat..." oninput="onSearch('pickup',this.value)" autocomplete="off">
+      <button class="loc-tag" onclick="toggleMap('pickup')">🗺️ Peta</button>
+      <div class="suggestions" id="sugg-pickup" style="display:none"></div>
+    </div>
+    <div class="map-toggle" onclick="toggleMap('pickup')">
+      <span class="mt-ic">📌</span>
+      <div class="mt-txt">
+        <div class="mt-title">Tempat tidak ada di daftar?</div>
+        <div class="mt-sub">Pilih titik langsung di peta interaktif</div>
+      </div>
+      <span class="mt-btn">Buka Peta</span>
+    </div>
+    <div class="map-container" id="map-pickup-wrap">
+      <div id="map-pickup"></div>
+      <div class="map-hint"><span class="mh-ic">👆</span>Klik titik di peta untuk pilih lokasi pick-up</div>
+    </div>
+  </div>
+
+  <div class="fg">
+    <label class="lbl">Alamat Tujuan Pengiriman</label>
+    <div class="loc-wrap">
+      <input type="text" id="tujuan-inp" class="loc-inp" placeholder="Ketik alamat tujuan pengiriman..." oninput="onSearch('tujuan',this.value)" autocomplete="off">
+      <button class="loc-tag" onclick="toggleMap('tujuan')">🗺️ Peta</button>
+      <div class="suggestions" id="sugg-tujuan" style="display:none"></div>
+    </div>
+    <div class="map-toggle" onclick="toggleMap('tujuan')">
+      <span class="mt-ic">📌</span>
+      <div class="mt-txt">
+        <div class="mt-title">Alamat tujuan tidak ditemukan?</div>
+        <div class="mt-sub">Tandai titik langsung di peta interaktif</div>
+      </div>
+      <span class="mt-btn">Buka Peta</span>
+    </div>
+    <div class="map-container" id="map-tujuan-wrap">
+      <div id="map-tujuan"></div>
+      <div class="map-hint"><span class="mh-ic">👆</span>Klik titik di peta untuk pilih lokasi tujuan</div>
+    </div>
+  </div>
+
+  <div class="fg">
+    <label class="lbl">Estimasi Jarak</label>
+    <div class="jarak-wrap">
+      <span>Jarak tempuh</span>
+      <input type="number" id="jarak" min="0.5" max="50" value="1" step="0.5" oninput="hitungHarga()">
+      <div class="jarak-unit">km</div>
+    </div>
+    <div style="font-size:12px;color:var(--muted);margin-top:6px">💡 Jarak dihitung otomatis jika dua lokasi dipilih dari peta, atau isi manual.</div>
+  </div>
+</div>
+
+<div class="info-bar">ℹ️ &nbsp;Harga: <strong>Rp7.000 × jarak km × jumlah produk</strong>. Belum termasuk harga barang.</div>
+
+<div class="price-card">
+  <div class="p-lbl">Total Ongkos Kirim</div>
+  <div class="p-total"><small>Rp</small><span id="price-num">7.000</span></div>
+  <div class="p-break">
+    <div class="p-row"><span>Tarif per km</span><span class="v">Rp 7.000</span></div>
+    <div class="p-row"><span>Jarak tempuh</span><span class="v" id="bd-jarak">1 km</span></div>
+    <div class="p-row"><span>Jumlah produk</span><span class="v" id="bd-qty">× 1</span></div>
+    <div class="p-row hl"><span>Total ongkir</span><span class="v" id="bd-total">Rp 7.000</span></div>
+  </div>
+</div>
+
+<button class="cta" onclick="konfirmasi()">Konfirmasi Pesanan 🚀</button>
+
+<div class="success-msg" id="success-box">
+  <div class="s-check">✓</div>
+  <h3>Pesanan Disiapkan!</h3>
+  <p id="success-p">Lanjutkan ke WhatsApp untuk konfirmasi.</p>
+</div>
+
+<a class="wa-btn" id="wa-link" href="#" target="_blank">💬 Chat via WhatsApp</a>
+
+</div>
+
+<footer>© 2026 <span>Kaka</span> — Jasa Pengantaran Terpercaya · Dibuat dengan ❤️</footer>
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+const TARIF = 7000;
+const WA_NUMBER = '6281214337100';
+let qty = 1, jenis = 'makanan';
+let pickupCoord = null, tujuanCoord = null;
+let mapPickup = null, mapTujuan = null;
+let markerPickup = null, markerTujuan = null;
+let searchTimers = {};
+
+const pickupInp = document.getElementById('pickup-inp');
+const tujuanInp = document.getElementById('tujuan-inp');
+
+function selectType(el){
+  document.querySelectorAll('.tp').forEach(p=>p.classList.remove('active'));
+  el.classList.add('active');
+  jenis = el.dataset.type;
+}
+
+function changeQty(d){
+  qty = Math.max(1, qty+d);
+  document.getElementById('qty-disp').textContent = qty;
+  document.getElementById('qty-note').textContent = qty===1 ? 'Tarif dasar × 1 produk' : 'Tarif ×'+qty+' ('+qty+' produk)';
+  hitungHarga();
+}
+
+function hitungHarga(){
+  const j = parseFloat(document.getElementById('jarak').value)||1;
+  const t = Math.round(TARIF*j*qty);
+  document.getElementById('price-num').textContent = t.toLocaleString('id-ID');
+  document.getElementById('bd-jarak').textContent = j+' km';
+  document.getElementById('bd-qty').textContent = '× '+qty;
+  document.getElementById('bd-total').textContent = 'Rp '+t.toLocaleString('id-ID');
+}
+
+function onSearch(type, val){
+  clearTimeout(searchTimers[type]);
+  const suggEl = document.getElementById('sugg-'+type);
+  if(val.length < 3){ suggEl.style.display='none'; return; }
+  suggEl.innerHTML = '<div class="sugg-loading">Mencari...</div>';
+  suggEl.style.display = 'block';
+  searchTimers[type] = setTimeout(()=>fetchSugg(type, val), 400);
+}
+
+async function fetchSugg(type, query){
+  const suggEl = document.getElementById('sugg-'+type);
+  try{
+    const url = `https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(query)}&limit=6&addressdetails=1&countrycodes=id`;
+    const res = await fetch(url, {headers:{'Accept-Language':'id'}});
+    const data = await res.json();
+    if(!data.length){ suggEl.innerHTML='<div class="sugg-loading">Tidak ditemukan. Coba pilih di peta.</div>'; return; }
+    suggEl.innerHTML = data.map(d=>{
+      const name = d.namedetails?.name || d.display_name.split(',')[0];
+      const addr = d.display_name;
+      return `<div class="sugg-item" onclick="pickSugg('${type}','${encodeURIComponent(d.display_name)}',${d.lat},${d.lon})">
+        <div class="si-name">${name}</div>
+        <div class="si-addr">${addr.substring(0,80)}${addr.length>80?'...':''}</div>
+      </div>`;
+    }).join('');
+  } catch(e){
+    suggEl.innerHTML='<div class="sugg-loading">Gagal mencari. Coba lagi.</div>';
+  }
+}
+
+function pickSugg(type, displayName, lat, lon){
+  const name = decodeURIComponent(displayName);
+  const inp = document.getElementById(type==='pickup'?'pickup-inp':'tujuan-inp');
+  inp.value = name.split(',')[0];
+  document.getElementById('sugg-'+type).style.display='none';
+  setCoord(type, parseFloat(lat), parseFloat(lon), name.split(',')[0]);
+}
+
+function setCoord(type, lat, lon, label){
+  if(type==='pickup'){
+    pickupCoord = {lat, lon};
+    if(mapPickup){ updateMarker('pickup', lat, lon, label||'Pick-up'); }
+  } else {
+    tujuanCoord = {lat, lon};
+    if(mapTujuan){ updateMarker('tujuan', lat, lon, label||'Tujuan'); }
+  }
+  if(pickupCoord && tujuanCoord) calcDistAuto();
+}
+
+function updateMarker(type, lat, lon, label){
+  const map = type==='pickup' ? mapPickup : mapTujuan;
+  let marker = type==='pickup' ? markerPickup : markerTujuan;
+  if(marker) map.removeLayer(marker);
+  const icon = L.divIcon({
+    html: `<div style="width:28px;height:28px;background:${type==='pickup'?'#FF5C1A':'#1D9E75'};border:2px solid #fff;border-radius:50% 50% 50% 0;transform:rotate(-45deg);box-shadow:0 2px 6px rgba(0,0,0,.3)"></div>`,
+    iconSize:[28,28], iconAnchor:[14,28], className:''
+  });
+  marker = L.marker([lat,lon],{icon}).addTo(map).bindPopup(label).openPopup();
+  if(type==='pickup') markerPickup=marker; else markerTujuan=marker;
+  map.setView([lat,lon], 16);
+}
+
+function toggleMap(type){
+  const wrapId = 'map-'+type+'-wrap';
+  const wrap = document.getElementById(wrapId);
+  const isShow = wrap.classList.toggle('show');
+  if(!isShow) return;
+  if(type==='pickup' && !mapPickup){
+    mapPickup = L.map('map-pickup').setView([-6.2,106.816],13);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OSM'}).addTo(mapPickup);
+    mapPickup.on('click', e=>{
+      reverseGeocode('pickup', e.latlng.lat, e.latlng.lng);
+    });
+    if(pickupCoord) updateMarker('pickup', pickupCoord.lat, pickupCoord.lon, 'Pick-up');
+  }
+  if(type==='tujuan' && !mapTujuan){
+    mapTujuan = L.map('map-tujuan').setView([-6.2,106.816],13);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OSM'}).addTo(mapTujuan);
+    mapTujuan.on('click', e=>{
+      reverseGeocode('tujuan', e.latlng.lat, e.latlng.lng);
+    });
+    if(tujuanCoord) updateMarker('tujuan', tujuanCoord.lat, tujuanCoord.lon, 'Tujuan');
+  }
+  setTimeout(()=>{
+    if(type==='pickup' && mapPickup) mapPickup.invalidateSize();
+    if(type==='tujuan' && mapTujuan) mapTujuan.invalidateSize();
+  }, 100);
+}
+
+async function reverseGeocode(type, lat, lon){
+  const inp = document.getElementById(type==='pickup'?'pickup-inp':'tujuan-inp');
+  inp.value = 'Mengambil nama lokasi...';
+  try{
+    const res = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lon}&addressdetails=1`,{headers:{'Accept-Language':'id'}});
+    const d = await res.json();
+    const name = d.namedetails?.name || d.address?.road || d.display_name.split(',')[0];
+    inp.value = name;
+    setCoord(type, lat, lon, name);
+    updateMarker(type, lat, lon, name);
+  } catch(e){
+    inp.value = `${lat.toFixed(5)}, ${lon.toFixed(5)}`;
+    setCoord(type, lat, lon, inp.value);
+    updateMarker(type, lat, lon, inp.value);
+  }
+}
+
+function calcDistAuto(){
+  if(!pickupCoord||!tujuanCoord) return;
+  const R=6371;
+  const dLat=(tujuanCoord.lat-pickupCoord.lat)*Math.PI/180;
+  const dLon=(tujuanCoord.lon-pickupCoord.lon)*Math.PI/180;
+  const a=Math.sin(dLat/2)**2+Math.cos(pickupCoord.lat*Math.PI/180)*Math.cos(tujuanCoord.lat*Math.PI/180)*Math.sin(dLon/2)**2;
+  const dist=R*2*Math.atan2(Math.sqrt(a),Math.sqrt(1-a));
+  const rounded = Math.ceil(dist*2)/2;
+  document.getElementById('jarak').value = rounded;
+  hitungHarga();
+}
+
+document.addEventListener('click', e=>{
+  if(!e.target.closest('.loc-wrap')){
+    document.querySelectorAll('.suggestions').forEach(s=>s.style.display='none');
+  }
+});
+
+function konfirmasi(){
+  const nama = document.getElementById('nama').value.trim();
+  const nohp = document.getElementById('nohp').value.trim();
+  const pickup = document.getElementById('pickup-inp').value.trim();
+  const tujuan = document.getElementById('tujuan-inp').value.trim();
+  const jarak = parseFloat(document.getElementById('jarak').value)||1;
+  const catatan = document.getElementById('catatan').value.trim();
+  if(!nama){alert('Mohon isi nama lengkap!');document.getElementById('nama').focus();return}
+  if(!nohp){alert('Mohon isi nomor HP!');document.getElementById('nohp').focus();return}
+  if(!pickup){alert('Mohon isi alamat pick-up!');document.getElementById('pickup-inp').focus();return}
+  if(!tujuan){alert('Mohon isi alamat tujuan!');document.getElementById('tujuan-inp').focus();return}
+  const total = Math.round(TARIF*jarak*qty).toLocaleString('id-ID');
+  const jenisMap = {makanan:'🍔 Makanan',paket:'📦 Paket',belanja:'🛒 Belanja'};
+  const coordPickup = pickupCoord ? `(${pickupCoord.lat.toFixed(5)}, ${pickupCoord.lon.toFixed(5)})` : '';
+  const coordTujuan = tujuanCoord ? `(${tujuanCoord.lat.toFixed(5)}, ${tujuanCoord.lon.toFixed(5)})` : '';
+  const pesan =
+    `🛵 *PESANAN KAKA*\n\n`+
+    `👤 *Nama:* ${nama}\n`+
+    `📱 *No HP:* ${nohp}\n`+
+    `📌 *Jenis:* ${jenisMap[jenis]||jenis}\n`+
+    `📦 *Jumlah Produk:* ${qty} item\n\n`+
+    `📍 *Pick-up:* ${pickup}${coordPickup?' '+coordPickup:''}\n`+
+    `🏠 *Tujuan:* ${tujuan}${coordTujuan?' '+coordTujuan:''}\n`+
+    `📏 *Jarak:* ${jarak} km\n\n`+
+    (catatan?`📝 *Catatan:* ${catatan}\n\n`:'')+
+    `💰 *Ongkos Kirim: Rp ${total}*\n`+
+    `_(Rp 7.000 × ${jarak} km × ${qty} produk)_\n\n`+
+    `Mohon konfirmasi pesanan saya, terima kasih! 🙏`;
+  const waUrl = 'https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent(pesan);
+  const box = document.getElementById('success-box');
+  box.classList.add('show');
+  document.getElementById('success-p').textContent = 'Pesanan dari '+nama+' siap dikonfirmasi!';
+  const waLink = document.getElementById('wa-link');
+  waLink.href = waUrl;
+  waLink.classList.add('show');
+  waLink.scrollIntoView({behavior:'smooth',block:'center'});
+}
+
+hitungHarga();
+</script>
